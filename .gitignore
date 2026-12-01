@@ -1,0 +1,9 @@
+# Track only the camera application and profiles.
+*
+!/.gitignore
+!/camera_test.py
+!/camera_controls.py
+!/profiles.py
+!/snapshots.py
+!/requirements.txt
+!/profile_*.json
