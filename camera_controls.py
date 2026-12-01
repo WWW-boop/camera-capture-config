@@ -82,7 +82,11 @@ class CameraControls:
         ttk.Button(self.root, text='Open folder / เปิดโฟลเดอร์',
                    command=self.open_class_folder).grid(row=11, column=7, columnspan=2)
         ttk.Label(self.root, text='Settings profile / แบบ').grid(row=12, column=0, padx=8, pady=4)
-        ttk.Combobox(self.root, textvariable=self.profile, values=['1', '2', '3', '4', 'Old', 'MK2', 'real'],
+        profile_names = ['1', '2', '3', '4', 'Old']
+        if (Path(__file__).parent / 'profile_MK2.json').is_file():
+            profile_names.append('MK2')
+        profile_names.append('real')
+        ttk.Combobox(self.root, textvariable=self.profile, values=profile_names,
                      state='readonly', width=5).grid(row=12, column=1)
         ttk.Button(self.root, text='Save settings', command=self.save_settings).grid(row=12, column=2)
         ttk.Button(self.root, text='Load settings', command=self.load_settings).grid(row=12, column=3, columnspan=2)
